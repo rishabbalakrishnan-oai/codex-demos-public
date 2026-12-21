@@ -1,0 +1,19 @@
+{
+  "name": "codex-201-checkout-recovery",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Synthetic checkout-recovery scenario for Codex 201 training.",
+  "scripts": {
+    "check": "node scripts/check.mjs",
+    "check:starter": "npm run contract:check && npm test && node scripts/verify-scenario.mjs",
+    "contract:check": "node scripts/contract-check.mjs",
+    "demo3:prepare": "node scripts/prepare-demo3.mjs",
+    "demo3:verify-regression": "node scripts/verify-demo3-regression.mjs",
+    "test": "node --test",
+    "test:focused": "node --test tests/checkoutRecovery.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

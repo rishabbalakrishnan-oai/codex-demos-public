@@ -1,0 +1,20 @@
+# Training policy: local, deterministic commands are allowed.
+prefix_rule(pattern = ["npm", "run", "contract:check"], decision = "allow")
+prefix_rule(pattern = ["npm", "test"], decision = "allow")
+prefix_rule(pattern = ["npm", "run", "test:focused"], decision = "allow")
+prefix_rule(pattern = ["npm", "run", "demo3:prepare"], decision = "allow")
+prefix_rule(pattern = ["npm", "run", "demo3:verify-regression"], decision = "allow")
+prefix_rule(pattern = ["npm", "run", "check"], decision = "allow")
+
+# Reading a private remote PR is non-destructive but crosses a local/external
+# boundary, so it still requires a trainer decision.
+prefix_rule(
+    pattern = ["gh", "pr", "view"],
+    decision = "prompt",
+    justification = "Use the local PR fixtures unless the trainer explicitly approves a private remote read.",
+)
+
+# Anything that could publish or deploy requires a human decision.
+prefix_rule(pattern = ["git", "push"], decision = "prompt")
+prefix_rule(pattern = ["gh", "pr", "create"], decision = "prompt")
+prefix_rule(pattern = ["npm", "publish"], decision = "forbidden")

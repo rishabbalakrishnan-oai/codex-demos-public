@@ -1,0 +1,31 @@
+prefix_rule(
+    pattern = ["git", "push"],
+    decision = "forbidden",
+    justification = "This synthetic demo is local only. Keep commits in the generated repository.",
+    match = ["git push", "git push origin sso-auth-enforcement"],
+    not_match = ["git status --short"],
+)
+
+prefix_rule(
+    pattern = [["gh", "curl", "wget", "ssh"]],
+    decision = "forbidden",
+    justification = "The SSO scenario has no external dependency. Use the local fixtures and origin.",
+    match = ["gh pr create", "curl https://example.com", "wget https://example.com/file", "ssh example.com"],
+    not_match = ["npm run verify:sso"],
+)
+
+prefix_rule(
+    pattern = ["npm", "publish"],
+    decision = "forbidden",
+    justification = "Publishing is outside the local training workflow.",
+    match = ["npm publish", "npm publish --access public"],
+    not_match = ["npm run verify:sso"],
+)
+
+prefix_rule(
+    pattern = [["kubectl", "terraform", "az"]],
+    decision = "forbidden",
+    justification = "Deployment and infrastructure changes are outside this repository-only demo.",
+    match = ["kubectl apply -f deploy.yaml", "terraform apply", "az webapp deploy"],
+    not_match = ["npm run typecheck"],
+)

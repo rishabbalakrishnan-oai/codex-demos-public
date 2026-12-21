@@ -1,0 +1,12 @@
+[
+  {
+    "number": 812,
+    "title": "Recover expired checkout sessions",
+    "comments": ["scope?", "pricing unchanged", "approved with tests"]
+  },
+  {
+    "number": 819,
+    "title": "Clarify receipt retention",
+    "comments": ["docs only"]
+  }
+]

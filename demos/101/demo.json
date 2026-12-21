@@ -1,0 +1,17 @@
+{
+  "id": "101",
+  "title": "Lane Runner: Inspect, Plan, Implement, Review",
+  "templateVersion": "1.0.0",
+  "sourceSnapshotTree": "c2e1c28a93413f635bcca7af77041d171691d477",
+  "requiredTools": ["git", "node", "npm", "python3"],
+  "scripts": {
+    "check": ["npm", "test"],
+    "start": ["python3", "-m", "http.server", "8080"]
+  },
+  "recoveryCheckpoints": [
+    {
+      "id": "pause-resume-complete",
+      "path": "pause-resume-complete"
+    }
+  ]
+}

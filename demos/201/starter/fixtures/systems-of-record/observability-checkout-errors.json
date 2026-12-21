@@ -1,0 +1,13 @@
+{
+  "generated_at": "2026-03-08T12:00:00Z",
+  "authority": "synthetic production-observation fixture",
+  "window": "synthetic-24h",
+  "events": 120,
+  "classifications": {
+    "SESSION_EXPIRED": 83,
+    "PAYMENT_DECLINED": 24,
+    "INVENTORY_CHANGED": 13
+  },
+  "confirmed_safe_retry": "SESSION_EXPIRED",
+  "notes": "Frequency is observational evidence, not authorization. No telemetry supports retrying other classifications."
+}

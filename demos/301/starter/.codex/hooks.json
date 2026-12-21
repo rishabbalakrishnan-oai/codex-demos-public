@@ -1,0 +1,18 @@
+{
+  "description": "Load the local SSO verification contract when a Codex session starts.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$(git rev-parse --show-toplevel)/.codex/hooks/load-sso-context.mjs\"",
+            "statusMessage": "Loading the SSO verification contract",
+            "additionalContextLimit": 600
+          }
+        ]
+      }
+    ]
+  }
+}

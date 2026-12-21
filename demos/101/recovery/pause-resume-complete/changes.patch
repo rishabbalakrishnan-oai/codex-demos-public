@@ -1,0 +1,129 @@
+diff --git a/index.html b/index.html
+index dbf001f..346ee8b 100644
+--- a/index.html
++++ b/index.html
+@@ -69,12 +69,25 @@
+         display: flex;
+         gap: 16px;
+       }
++
++      #pause-toggle {
++        font: inherit;
++        font-size: 0.95rem;
++        font-weight: 600;
++        border: 1px solid rgba(79, 111, 232, 0.5);
++        border-radius: 999px;
++        padding: 4px 10px;
++        cursor: pointer;
++        color: #10286c;
++        background: rgba(237, 242, 255, 0.82);
++      }
+     </style>
+   </head>
+   <body>
+     <div id="scoreboard">
+       <div>Score: <span id="score">0</span></div>
+       <div>Best: <span id="best-score">0</span></div>
++      <button id="pause-toggle" type="button" aria-pressed="false">Pause</button>
+     </div>
+     <div id="game-over">
+       <div>Game Over</div>
+diff --git a/script.js b/script.js
+index 92f3af6..9374c62 100644
+--- a/script.js
++++ b/script.js
+@@ -106,6 +106,7 @@ const scoreDisplay = document.getElementById("score");
+ const bestScoreDisplay = document.getElementById("best-score");
+ const finalScoreDisplay = document.getElementById("final-score");
+ const playAgainButton = document.getElementById("play-again");
++const pauseToggleButton = document.getElementById("pause-toggle");
+ 
+ const difficulty = {
+   baseForwardSpeed: 14,
+@@ -128,6 +129,7 @@ const difficulty = {
+ 
+ const state = {
+   isGameOver: false,
++  isPaused: false,
+   forwardSpeed: difficulty.baseForwardSpeed,
+   laneLerpSpeed: 14,
+   gravity: -35,
+@@ -162,6 +164,17 @@ function onKeyDown(event) {
+     return;
+   }
+ 
++  if (event.code === "KeyP") {
++    if (!event.repeat) {
++      togglePause();
++    }
++    return;
++  }
++
++  if (state.isPaused) {
++    return;
++  }
++
+   if (event.code === "ArrowLeft" || event.code === "KeyA") {
+     currentLaneIndex = clamp(currentLaneIndex - 1, 0, lanePositions.length - 1);
+   }
+@@ -424,6 +437,24 @@ function triggerGameOver() {
+   gameOverOverlay.style.display = "flex";
+ }
+ 
++function updatePauseUI() {
++  if (!pauseToggleButton) {
++    return;
++  }
++
++  pauseToggleButton.textContent = state.isPaused ? "Resume" : "Pause";
++  pauseToggleButton.setAttribute("aria-pressed", String(state.isPaused));
++}
++
++function togglePause() {
++  if (state.isGameOver) {
++    return;
++  }
++
++  state.isPaused = !state.isPaused;
++  updatePauseUI();
++}
++
+ function resetGame() {
+   if (!state.isGameOver) {
+     return;
+@@ -431,6 +462,7 @@ function resetGame() {
+ 
+   clearObstacles();
+   state.isGameOver = false;
++  state.isPaused = false;
+   state.verticalVelocity = 0;
+   state.duckTimer = 0;
+   state.isDucking = false;
+@@ -448,6 +480,7 @@ function resetGame() {
+ 
+   startNewRun(state.score);
+   updateScoreUI();
++  updatePauseUI();
+ 
+   if (finalScoreDisplay) {
+     finalScoreDisplay.textContent = "";
+@@ -515,6 +548,10 @@ if (playAgainButton) {
+   playAgainButton.addEventListener("click", resetGame);
+ }
+ 
++if (pauseToggleButton) {
++  pauseToggleButton.addEventListener("click", togglePause);
++}
++
+ window.addEventListener("resize", () => {
+   camera.aspect = window.innerWidth / window.innerHeight;
+   camera.updateProjectionMatrix();
+@@ -526,7 +563,7 @@ const clock = new THREE.Clock();
+ function animate() {
+   const deltaTime = clock.getDelta();
+ 
+-  if (!state.isGameOver) {
++  if (!state.isGameOver && !state.isPaused) {
+     updateScoreProgress(state.score, deltaTime, state.forwardSpeed);
+     updateDifficulty();
+     updateRunner(deltaTime);

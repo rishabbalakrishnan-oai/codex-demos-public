@@ -1,0 +1,33 @@
+{
+  "id": "301",
+  "title": "Advanced Features and Workflows",
+  "templateVersion": "3.0.0",
+  "runLocation": "toolkit-root",
+  "runDirectory": "301-demo",
+  "recordingDirectory": "301-demo-complete",
+  "repositoryBranches": {
+    "default": "demo-1",
+    "branches": [
+      {
+        "name": "demo-1",
+        "source": "starter"
+      },
+      {
+        "name": "demo-2-protected",
+        "base": "demo-1",
+        "overlay": "demo-2-protected/overlay"
+      },
+      {
+        "name": "demo-2-witherror",
+        "base": "demo-2-protected",
+        "overlay": "demo-2-witherror/overlay"
+      }
+    ]
+  },
+  "requiredTools": ["node", "npm", "git", "codex"],
+  "scripts": {
+    "install": ["npm", "ci", "--ignore-scripts", "--no-audit", "--no-fund"],
+    "check": ["npm", "run", "preflight"]
+  },
+  "recoveryCheckpoints": []
+}

@@ -1,0 +1,11 @@
+{
+  "generated_at": "2026-03-09T09:30:00Z",
+  "authority": "synthetic CI result",
+  "run": "synthetic-ci-441",
+  "status": "failed",
+  "failed_test": "list summaries preserve each pull request comment count",
+  "scope": "pr-list-response",
+  "expected": 3,
+  "actual": 0,
+  "external_url": null
+}

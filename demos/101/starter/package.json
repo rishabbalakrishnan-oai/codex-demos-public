@@ -1,0 +1,9 @@
+{
+  "name": "codex-101-lane-runner",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "reset-demo": "node scripts/reset-demo.mjs"
+  }
+}

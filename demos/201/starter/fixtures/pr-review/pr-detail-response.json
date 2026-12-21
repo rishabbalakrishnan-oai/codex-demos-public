@@ -1,0 +1,6 @@
+{
+  "number": 812,
+  "title": "Recover expired checkout sessions",
+  "body": "Bound recovery to the explicit session-expired classification.",
+  "comments": ["scope?", "pricing unchanged", "approved with tests"]
+}

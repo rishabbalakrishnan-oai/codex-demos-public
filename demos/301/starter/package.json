@@ -1,0 +1,24 @@
+{
+  "name": "blossom-bank-301-sso-demo",
+  "version": "3.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Synthetic SSO enforcement repository for Codex 301 workflows",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "preflight": "npm run typecheck && npm run build",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "verify:admin": "npm run build --silent && node scripts/verify-sso.mjs SSO-ADMIN-001",
+    "verify:auth": "npm run build --silent && node scripts/verify-sso.mjs SSO-AUTH-001",
+    "verify:sessions": "npm run build --silent && node scripts/verify-sso.mjs SSO-SESSION-001",
+    "verify:audit": "npm run build --silent && node scripts/verify-sso.mjs SSO-AUDIT-001",
+    "verify:sso": "npm run build --silent && node scripts/verify-sso.mjs",
+    "test": "npm run verify:sso"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

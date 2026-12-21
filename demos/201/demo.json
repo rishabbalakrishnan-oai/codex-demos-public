@@ -1,0 +1,31 @@
+{
+  "id": "201",
+  "title": "Advanced Setup and Repeatable Workflows",
+  "templateVersion": "1.1.1",
+  "runLocation": "toolkit-root",
+  "runDirectory": "201-demo",
+  "recordingDirectory": "201-demo-complete",
+  "requiredTools": ["node", "npm", "git"],
+  "scripts": {
+    "install": ["npm", "ci", "--ignore-scripts"],
+    "check": ["npm", "run", "check"]
+  },
+  "recoveryCheckpoints": [
+    {
+      "id": "demo-1-complete",
+      "path": "demo-1-complete"
+    },
+    {
+      "id": "demo-2-complete",
+      "path": "demo-2-complete"
+    },
+    {
+      "id": "demo-3-complete",
+      "path": "demo-3-complete"
+    },
+    {
+      "id": "demo-4-complete",
+      "path": "demo-4-complete"
+    }
+  ]
+}
